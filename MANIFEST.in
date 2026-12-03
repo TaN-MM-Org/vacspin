@@ -2,3 +2,5 @@
 # changelog and the citation file in the source distribution.
 recursive-include examples *.py
 include CHANGELOG.md CITATION.cff CONTRIBUTING.md
+# the documentation pages (since the README was split into docs/)
+graft docs
