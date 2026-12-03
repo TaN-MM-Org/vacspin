@@ -223,7 +223,7 @@ def test_fidelity_matches_simulation(case):
 
 
 def test_where_the_default_model_is_off():
-    """The documented case: confocal readout (README example 3) with
+    """The documented case: confocal readout (docs example 3) with
     leak = 1e-4. The default model gives 0.722 and the jump model
     0.752; a simulation of the jump process (400 000 shots per state)
     lands within 5 standard errors of the jump model and more than 20

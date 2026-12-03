@@ -54,7 +54,9 @@ def test_tutorial_output_is_documented(name):
     numbers printed now equal the documented ones (to the last printed
     digit, compared as numbers)."""
     doc = _documented(name)
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = "".join(pathlib.Path(p).read_text(encoding="utf-8") for p in [
+        pathlib.Path(ROOT) / "README.md",
+        *sorted((pathlib.Path(ROOT) / "docs").glob("*.md"))])
     assert doc in readme
     out = _run(name)
     nums = re.compile(r"-?\d+\.?\d*(?:e-?\d+)?")
