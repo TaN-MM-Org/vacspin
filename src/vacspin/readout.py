@@ -694,7 +694,7 @@ def fidelity(eta: float, lam: float, gamma: float, tau: float,
         spin that has turned bright stops giving leak counts. For
         leak = 0 both give the same distributions. With leak the
         difference is not always small: for the confocal readout of
-        README example 3 (50 us window, about two spin flips per bright
+        docs example 3 (50 us window, about two spin flips per bright
         record) with leak = 1e-4, the default gives 0.722 and this model
         0.752, which a simulation of the jump process confirms. The
         distributions come from the generating function of the jump

@@ -188,9 +188,9 @@ def rabi_rate(params: SpinParameters, b_lab, b_drive_lab,
     terms of the static Hamiltonian (`h_manifold` with the drive field)
     for the drive too. For the SnV- set this changes the rate by a few
     percent for typical drive directions, and by more for a drive
-    along the symmetry axis (see the README). Which form describes
-    your device is a modeling choice; the default keeps the published
-    one.
+    along the symmetry axis (see example 1 in docs/examples.md). Which
+    form describes your device is a modeling choice; the default keeps
+    the published one.
 
     Since 0.7.0 a drive field with a NaN or infinite component is
     refused with a ValueError (a NaN drive returned NaN before).
