@@ -104,6 +104,16 @@ arXiv:2511.05740)
   cavity is enhanced less: `1 / (1 + (2 Q delta / f_cav)^2)`.
 - `xi_pol_overlap`: the polarisation overlap of a `<111>` dipole
   with an in-plane cavity field.
+- `exact_emission(g_hz, kappa_hz, gamma_hz, lambda0=None,
+  omega_q_hz=None, delta_hz=0.0, window_s=None, times_s=None)` (new in
+  0.12.0, `vacspin.cqed`): where one excitation goes, at any coupling,
+  from the exact one-excitation equations of the emitter, the cavity
+  and the spin-flip line: `p_cavity`, `p_free`, `p_flip_cavity`,
+  `p_flip_free`, `p_flip`, `cyclicity`, `mean_time_s`,
+  `strong_coupling`, and within a window or at given times
+  `p_cavity_window`, `p_flip_window`, `rate_cavity`.
+  `CavityInterface.exact()` runs it with the interface's numbers and
+  adds `eta_exact` (example 12).
 - `CavityInterface`: the full budget, with `f_max`, `f_c` (Purcell factor
   of the coupled line), `f_c2` (of the detuned spin-flipping partner),
   `zeta` (lifetime shortening), `gamma_cav`, `tau_cav_s`, `beta`,

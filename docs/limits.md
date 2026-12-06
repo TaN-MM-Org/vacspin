@@ -144,12 +144,25 @@
 - **No photonic device design.** The cavity's Q, mode volume and
   out-coupling are inputs you simulate or measure; the companion
   study's pipeline shows how.
-- **Weak-coupling, bad-cavity regime only.** The readout model is the
-  two-level bad-cavity treatment. `require_valid()` refuses the
+- **The photon budget is bad-cavity; the exact emission is not.** The
+  budget of `CavityInterface` and the readout model are the two-level
+  bad-cavity treatment, and `require_valid()` refuses the
   strong-coupling regime rather than describing it wrongly. Its
   thresholds are fixed factors: decay linewidth below a tenth of the
   cavity linewidth, `g` below a tenth of the cavity linewidth, and
-  decay linewidth below a fifth of the qubit frequency.
+  decay linewidth below a fifth of the qubit frequency. Since 0.12.0
+  `exact_emission` (and `CavityInterface.exact()`) solves where one
+  excitation goes at any coupling: the share of photons through the
+  cavity, the cyclicity and the emission profile. It is a
+  one-excitation model of the decay after an excitation, not of a
+  driven readout: the readout functions still take a rate and an
+  efficiency, and in strong coupling the exact `eta_exact` and the
+  inverse mean emission time are the closest inputs, not an exact
+  readout model. It assumes the flip line has the same Debye-Waller
+  and branching factors as C (so `g_f = g / sqrt(lambda0)`), leaves
+  out the D line and other cavity modes, and treats the emitter as a
+  two-level system per channel (no saturation of the coupled
+  transition, which holds for one excitation).
 - **The default readout model takes two shortcuts.** Both count
   distributions are evaluated exactly within it, but once a bright
   spin has flipped to dark it produces no leak counts and cannot

@@ -766,3 +766,41 @@ bins this costs 3e-5 of the lifetime (`tests/test_lifetime_irf.py`).
 The response must be measured with the same timing as the decay: a
 time offset between the two is not fitted, and the noise of the
 measured response (here 20000 photons) is not part of the error bars.
+
+## 12. Beyond the bad cavity: the exact emission (new in 0.12.0)
+
+```python
+import vacspin as vs
+
+# SnV- emission budget, a 0.5 (lam/n)^3 cavity, cyclicity 2244 and a
+# 3.7 GHz qubit, at higher and higher Q: the bad-cavity budget against
+# the exact emission of one excitation.
+budget = vs.snv_emission()
+for q in (500, 2000, 20000, 100000):
+    ci = vs.CavityInterface(q, 0.5, 0.9, budget, lambda0=2244,
+                            omega_q_hz=3.7e9, xi_pol=2 / 3)
+    ex = ci.exact()
+    print(f"Q = {q:6d}: g/kappa = {ci.g_hz / ci.kappa_hz:.3f}, budget valid "
+          f"{all(ci.validity.values())}; photons into the cavity "
+          f"{ci.beta:.4f} (budget) {ex['p_cavity']:.4f} (exact); cyclicity "
+          f"{ci.lambda_cav:.0f} (budget) {ex['cyclicity']:.0f} (exact)")
+```
+
+```
+Q =    500: g/kappa = 0.012, budget valid True; photons into the cavity 0.9447 (budget) 0.9443 (exact); cyclicity 2244 (budget) 2244 (exact)
+Q =   2000: g/kappa = 0.050, budget valid False; photons into the cavity 0.9857 (budget) 0.9852 (exact); cyclicity 2246 (budget) 2246 (exact)
+Q =  20000: g/kappa = 0.503, budget valid False; photons into the cavity 0.9986 (budget) 0.9967 (exact); cyclicity 2453 (budget) 2245 (exact)
+Q = 100000: g/kappa = 2.515, budget valid False; photons into the cavity 0.9997 (budget) 0.9919 (exact); cyclicity 7478 (budget) 1674 (exact)
+```
+
+The Purcell budget of `CavityInterface` holds when the cavity is broad
+and the coupling weak, and `require_valid()` says when it does not.
+`exact_emission` solves where one excitation goes at any coupling. At
+Q = 500 the two agree to 4e-4. As Q grows the budget runs ahead of the
+exact answer: at Q = 1e5, where g is 2.5 times the cavity linewidth and
+the emitter and the cavity share their excitation back and forth, the
+budget's cyclicity 7478 is more than four times the exact 1674, because
+the split cavity resonance moves toward the spin-flipping line instead
+of away from it. Use the exact numbers there, and keep the budget for
+the regime it was derived in.
+

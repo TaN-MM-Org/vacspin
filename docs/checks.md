@@ -1,6 +1,6 @@
 # How the results are checked
 
-240 automated tests run on every push and pull request, on Python 3.9,
+247 automated tests run on every push and pull request, on Python 3.9,
 3.10, 3.11, 3.12, 3.13 and 3.14, and once more on Python 3.10 with the
 oldest versions the package allows (NumPy 1.22.0, pytest 7.0.0). The
 numerical checks compare the package with an exact formula, a
@@ -93,6 +93,26 @@ checks, with the tolerances the tests actually use:
   refused, while with no overlap it still gives `beta = 0`, the
   `"transition"` form keeps its formula (to 1e-15), and
   `F_max = 1` up to round-off gives `beta` between 0 and 1e-12.
+
+**Exact emission at any coupling (new in 0.12.0)**
+- The probabilities of all routes add up to 1 (1e-12); at resonance
+  without the flip line the cavity share is 4 g^2 kappa /
+  ((kappa + gamma)(4 g^2 + kappa gamma)) (1e-12); for very strong
+  coupling it is kappa / (kappa + gamma); with g = 0 nothing goes
+  through the cavity, the cyclicity is lambda0 and the mean time the
+  bulk lifetime.
+- Against a direct integration of the one-excitation equations (with
+  SciPy, when installed): the cavity share, the share within a window,
+  the spin-flip probability (1e-8), the mean emission time (1e-7) and
+  the emission rate at two times (1e-8).
+- In the bad-cavity regime the exact cavity share and cyclicity agree
+  with `CavityInterface.beta` and `lambda_cav` (1e-3, Q = 500); at
+  Q = 1e5, where `require_valid` refuses, the budget's cyclicity is more
+  than three times the exact one.
+- The NumPy Lyapunov solver satisfies its equation for 20 random
+  matrices (1e-10), and the matrix exponential satisfies
+  exp(A/2)^2 = exp(A), matches the eigen-decomposition and, with
+  SciPy, `scipy.linalg.expm` (1e-12).
 
 **Readout statistics**
 
