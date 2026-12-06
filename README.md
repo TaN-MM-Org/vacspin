@@ -16,7 +16,8 @@ optics around it, the package answers questions such as:
 - At a given magnetic field, what is the qubit frequency, and how many
   photons can the spin emit before it flips by accident?
 - How much does an optical cavity speed up the emission, and what
-  fraction of the photons reach the detector?
+  fraction of the photons reach the detector, also beyond the weak
+  coupling where the usual Purcell formulas stop holding?
 - With that detector, how reliably can one measurement tell the two
   spin states apart, and in how short a time window?
 - What detection efficiency, or what window, does a target reliability

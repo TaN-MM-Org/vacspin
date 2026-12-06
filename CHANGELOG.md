@@ -4,6 +4,25 @@ Every physical claim added in any release is pinned by a test against
 an exact result, a published measurement, or two independent code
 paths; the release notes on GitHub carry the full anchor lists.
 
+## 0.12.0 (2026-12-06)
+
+### Added
+
+- `exact_emission` (`vacspin.cqed`) and `CavityInterface.exact()`: where
+  one excitation of the emitter goes at any coupling, from the exact
+  one-excitation equations of the emitter, the cavity and the
+  spin-flip line (NumPy only): the cavity share, the cyclicity, the
+  mean emission time, the share within a window and the emission
+  profile, with `eta_exact`. It works where the bad-cavity budget
+  refuses (strong coupling), and agrees with it where the budget holds.
+- Example 12.
+
+### Changed
+
+- The test extras include SciPy, so the comparison with a direct
+  integration runs in continuous integration (the package itself still
+  needs NumPy only).
+
 ## 0.11.1 (2026-12-03)
 
 Documentation only: no code, results or printed output changed.
