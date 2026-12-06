@@ -72,6 +72,8 @@ from .params import EmissionBudget
 __all__ = ["purcell_max", "lorentzian_suppression", "xi_pol_overlap",
            "CavityInterface", "purcell_from_lifetimes"]
 
+# exact_emission lives in vacspin.cqed (new in 0.12.0)
+
 
 def purcell_max(q_loaded, v_rel):
     """Ideal Purcell factor F = (3/4 pi^2) Q/V, V in (lam/n)^3."""
@@ -258,6 +260,9 @@ class CavityInterface:
                   else self.f_c)
         self.beta = (a * f_mode + self.d_term) / self.zeta
         self.eta_wg = float(eta_wg)
+        self.downstream = (self.eta_wg * float(t_link) * float(eta_chip)
+                           * float(eta_det))
+        self.lambda0 = float(lambda0)
         self.eta = (self.beta * self.eta_wg * float(t_link)
                     * float(eta_chip) * float(eta_det))
         # coupling rate defined so F_C - 1 = 4 g^2 / (kappa gamma_rad,C)
@@ -291,6 +296,24 @@ class CavityInterface:
                 "assume the bad-cavity, weak-coupling, spin-selective "
                 "regime; change Q_L, V or the operating point.")
         return self
+
+    def exact(self, window_s=None, times_s=None, delta_hz=0.0):
+        """The emission of this interface solved at any coupling (new in
+        0.12.0; `vacspin.cqed.exact_emission` with this interface's
+        g_hz, kappa_hz, bulk linewidth gamma0 / (2 pi), lambda0 and
+        qubit frequency). Adds eta_exact, the detected photons per decay
+        (p_cavity times eta_wg, t_link, eta_chip and eta_det), and works
+        where `require_valid` refuses. In the bad-cavity limit p_cavity
+        tends to `beta` and the cyclicity to `lambda_cav` (to order
+        1 / lambda0); the D-line term of include_d_line is not in it."""
+        from .cqed import exact_emission
+        out = exact_emission(self.g_hz, self.kappa_hz,
+                             self.budget.gamma0 / (2.0 * np.pi),
+                             lambda0=self.lambda0,
+                             omega_q_hz=self.omega_q_hz, delta_hz=delta_hz,
+                             window_s=window_s, times_s=times_s)
+        out["eta_exact"] = out["p_cavity"] * self.downstream
+        return out
 
     def summary(self):
         out = dict(q_loaded=self.q, v_rel=self.v, f_max=self.f_max,

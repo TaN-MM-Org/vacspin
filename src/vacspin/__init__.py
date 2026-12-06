@@ -34,13 +34,14 @@ from .readout import (fidelity, fidelity_threshold1, geometric_pmf,
                       readout_counts, required_efficiency,
                       required_window)
 from .remote import barrett_kok_success, entanglement_rate
+from .cqed import exact_emission
 from .lab import (LifetimeFit, ReadoutFit, SpinFit, design_fields,
                   fit_lifetime_histogram, fit_readout_histograms,
                   fit_spin_parameters, load_observations_csv,
                   parameter_information, propagate_uncertainty,
                   save_observations_csv)
 
-__version__ = "0.11.1"
+__version__ = "0.12.0"
 __all__ = [
     "SpinParameters", "EmissionBudget", "snv_rosenthal2023",
     "snv_emission", "siv_hepp2014", "gev_bhaskar2017",
@@ -60,5 +61,6 @@ __all__ = [
     "load_observations_csv", "ReadoutFit", "fit_readout_histograms",
     "LifetimeFit", "fit_lifetime_histogram",
     "CLine", "c_line", "four_level_counts", "fidelity_four_level",
+    "exact_emission",
     "__version__",
 ]
